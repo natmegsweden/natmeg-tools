@@ -470,7 +470,7 @@ def _atomic_json(path: Path, data: dict[str, Any]) -> None:
         if os.name != "nt":
             # Annotation exports are shared with the local Unix group, while
             # remaining private from other users on the machine.
-            os.chmod(name, 0o640)
+            os.chmod(name, 0o644)
         os.replace(name, path)
     finally:
         if os.path.exists(name):
